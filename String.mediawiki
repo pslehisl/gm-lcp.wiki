@@ -1,160 +1,162 @@
-= Functions =
+= string =
 
-== int string.IsEmpty() ==
+== Functions ==
+
+=== int string.IsEmpty() ===
 
 IsEmpty will test to see if the string is 0 length
 
 Returns non-zero if the string is empty
 
-== int string.Length() ==
+=== int string.Length() ===
 
 Length will return the length of the string not including the null terminating character
 
 Returns int length
 
-== string string.Left(int count) ==
+=== string string.Left(int count) ===
 
 Left will return the left count charaters of the string
 
 Returns string
 
-== string string.Right(int count) ==
+=== string string.Right(int count) ===
 
 Right will return the right count charaters of the string
 
 Returns string
 
-== string string.RightAt(int index) ==
+=== string string.RightAt(int index) ===
 
 RightAt will return the charaters right of and including the given index
 
 Returns string
 
-== string string.Mid(int startIndex, int count) ==
+=== string string.Mid(int startIndex, int count) ===
 
 Mid will return count characters from the start index
 
 Returns string
 
-== int string.Compare(string other) ==
+=== int string.Compare(string other) ===
 
 Compare will perform a string compare
 
 Returns -1 if the this < compare string, 0 if the strings are equal, 1 otherwise
 
-== int string.CompareNoCase(string other) ==
+=== int string.CompareNoCase(string other) ===
 
 CompareNoCase will perform a string compare (case insensitive)
 
 Returns -1 if the this < compare string, 0 if the strings are equal, 1 otherwise
 
-== int string.Int() ==
+=== int string.Int() ===
 
 Int will return the int value of the string
 
 Returns int value
 
-== float string.Float() ==
+=== float string.Float() ===
 
 Float will return the float value of the string
 
 Returns float value
 
-== string string.String() ==
+=== string string.String() ===
 
 Returns string
 
-== string string.Upper() ==
+=== string string.Upper() ===
 
 Upper will return the string as uppercase
 
 Returns string
 
-== string string.Lower() ==
+=== string string.Lower() ===
 
 Lower will return the string as lowercase
 
 Returns string
 
-== string string.SpanIncluding(string charset) ==
+=== string string.SpanIncluding(string charset) ===
 
 SpanIncluding will return this string while characters are within the passed string
 
 Returns string
 
-== string string.SpanExcluding(string charset) ==
+=== string string.SpanExcluding(string charset) ===
 
 SpanExcluding will return this string while characters are not within the passed string
 
 Returns string
 
-== string string.AppendPath(string path) ==
+=== string string.AppendPath(string path) ===
 
 AppendPath will append a path make sure one '\' is maintained
 
 Returns string
 
-== string string.ReplaceCharsInSet(int char, string charset) ==
+=== string string.ReplaceCharsInSet(int char, string charset) ===
 
 ReplaceCharsInSet will replace all chars in this that are within the charset with the given int char
 
 Returns string
 
-== int string.Find(string searchString, int startIndex = 0) ==
+=== int string.Find(string searchString, int startIndex = 0) ===
 
 Find will find the first occurance of the passed string within this string
 
 Returns int index of first occurance, or -1 if the string was not found
 
-== string string.Reverse() ==
+=== string string.Reverse() ===
 
 Reverse characters of a string
 
 Returns string
 
-== int string.ReverseFind(string searchString) ==
+=== int string.ReverseFind(string searchString) ===
 
 ReverseFind will find the first occurance of the passed string within this string starting from the right
 
 Returns int index of first occurance, or -1 if the string was not found
 
-== int string.GetAt(int index) ==
+=== int string.GetAt(int index) ===
 
 GetAt will return the char at the given index
 
 Returns int char, or null if index was out of range
 
-== string string.SetAt(int index, int char) ==
+=== string string.SetAt(int index, int char) ===
 
 SetAt will return the string with the character set at the given position
 
 Returns string
 
-== string string.TrimLeft(string charset = " \r\n\v\t") ==
+=== string string.TrimLeft(string charset = " \r\n\v\t") ===
 
 TrimLeft will return the string with the chars from the passed char set trimmed from the left
 
 Returns string
 
-== string string.TrimRight(string charset = " \r\n\v\t") ==
+=== string string.TrimRight(string charset = " \r\n\v\t") ===
 
 TrimRight will return the string with the chars from the passed char set trimmed from the right
 
 Returns string
 
-== string string.GetFilenameNoExt() ==
+=== string string.GetFilenameNoExt() ===
 
 GetFilenameNoExt will return the filename part of a path string
 
 Returns string
 
-== string string.GetFilename() ==
+=== string string.GetFilename() ===
 
 GetFilename will return the filename part of a path string incl. extension
 
 Returns string
 
-== string string.GetExtension(int inclDot = 0) ==
+=== string string.GetExtension(int inclDot = 0) ===
 
 GetExtension will return the file extension
 
@@ -162,7 +164,7 @@ GetExtension will return the file extension
 
 Returns string
 
-== string string.SetExtension(string ext = null) ==
+=== string string.SetExtension(string ext = null) ===
 
 SetExtension returns a string with the extension change to the given one.
 
@@ -170,7 +172,7 @@ SetExtension returns a string with the extension change to the given one.
 
 Returns string
 
-== string string.GetPath(int inclSlash = 0) ==
+=== string string.GetPath(int inclSlash = 0) ===
 
 GetPath will return the file path from a path string
 
