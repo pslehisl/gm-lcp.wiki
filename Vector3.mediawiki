@@ -1,0 +1,128 @@
+= Vector3 =
+
+== Functions ==
+
+=== Vector3 Vector3(float x = 0, float y = 0, float z = 0) ===
+
+Create a Vector3 object
+
+=== int Vector3.DominantAxis() ===
+
+Find the index of the largest vector component.
+
+* this - Vector to evaluate.
+
+Returns int Index of largest component.
+
+=== float Vector3.Dot(Vector3 v) ===
+
+Calculate the Dot (or Inner) Product of two vectors.
+
+* this - First vector.
+* v - Second vector.
+
+Returns float result.
+
+=== float Vector3.Length() ===
+
+Length will return the length of the vector.
+
+Returns Dot product result that is cosine of the angle between the two vectors.
+
+=== Vector3 Vector3.Cross(Vector3 v) ===
+
+Calculate the Cross (or Outer) Product of two vectors.
+
+* this - First vector.
+* v - Second vector.
+
+Returns Vector3 Cross product resultant vector that is perpendicular to the two input vectors and length sine of the angle between them.
+
+=== Vector3 Vector3.Normalize() ===
+
+Return a unit length copy of this vector.
+
+* this - Vector to be copied.
+
+Returns Vector3 Unit length copy of this vector.
+
+=== float Vector3.LengthSquared() ===
+
+Return the squared length of the vector.
+
+Returns float Squared length of the vector.
+
+=== Vector3 Vector3.ProjectFrom(Vector3 startPoint, float distance) ===
+
+Project a direction from a point.
+
+* this - Direction.
+
+Returns Vector3 Projected result.
+
+=== Vector3 Vector3.Clone() ===
+
+Return a copy of this vector.
+
+Returns A copy of this vector.
+
+=== void Vector3.Set(Vector3 other)<br>void Vector3.Set(float x, float y, float z) ===
+
+Set vector from other vector or 3 components.
+
+=== Vector3 Vector3.LerpToPoint(Vector3 to, float time) ===
+
+Linear interpolate between two 'point' vectors.
+
+* this - From vector.
+* to - To vector.
+* time - Fraction or time between 0 and 1.
+
+Returns Vector3 Resulting inbetween vector.
+
+=== Vector3 Vector3.SlerpToVector(Vector3 to, float time) ===
+
+Spherical linear interpolate between two vectors.
+
+* this - From vector.
+* to - To vector.
+* time - Fraction or time between 0 and 1.
+
+Returns Vector3 Resulting inbetween vector.
+
+=== Vector3 Vector3.RotateAxisAngle(Vector3 axis, float angle) ===
+
+Rotate around Axis by Angle.
+
+* this - Vector to rotate.
+* axis - Unit length axis of rotation.
+* angle - Angle amount to rotate.
+
+Returns Vector3 Resulting rotated vector.
+
+=== Vector3 Vector3.RotateX(float angle) ===
+
+Rotate around X Axis by Angle.
+
+* this - Vector to rotate.
+* angle - Angle amount to rotate.
+
+Returns Vector3 Resulting rotated vector.
+
+=== Vector3 Vector3.RotateY(float angle) ===
+
+Rotate around Y Axis by Angle.
+
+* this - Vector to rotate.
+* angle - Angle amount to rotate.
+
+Returns Vector3 Resulting rotated vector.
+
+=== Vector3 Vector3.RotateZ(float angle) ===
+
+Rotate around Z Axis by Angle.
+
+* this - Vector to rotate.
+* angle - Angle amount to rotate.
+
+Returns Vector3 Resulting rotated vector.
