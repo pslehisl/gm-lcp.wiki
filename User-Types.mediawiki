@@ -1,0 +1,25 @@
+= HUDisplayModule =
+
+unconfirmed name. possibly displayModule?
+
+== Functions ==
+
+=== Layout HUDisplayModule.AddLayout(string name, Layout exitLayout) ===
+
+=== string HUDisplayModule.GetDefaultLayoutName() ===
+
+=== Layout HUDisplayModule.GetExitLayout() ===
+
+=== void HUDisplayModule.SetMessagesOn(int on) ===
+
+Turn HUD logging messages on/off
+
+= Layout =
+
+unconfirmed name
+
+= global =
+
+== Functions ==
+
+=== HUDisplayModule GetHUDisplayModule() ===
