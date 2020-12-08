@@ -1,131 +1,133 @@
-= Functions =
+= global =
 
-== int/float abs(int/float param) ==
+== Functions ==
+
+=== int/float abs(int/float param) ===
 
 abs will return the absolute value of the passed int / float
 
 Returns int/float abs(param)
 
-== int/float sqrt(int/float param) ==
+=== int/float sqrt(int/float param) ===
 
 sqrt will return the square root of the passed int / float
 
 Returns int/float sqrt(param)
 
-== int/float power(int/float A, int/float B) ==
+=== int/float power(int/float A, int/float B) ===
 
 sqrt will return the square root of the passed int / float
 
 Returns int/float A to the power of B
 
-== float floor(float A) ==
+=== float floor(float A) ===
 
 floor
 
 Returns float floor(A)
 
-== float ceil(float A) ==
+=== float ceil(float A) ===
 
 ceil
 
 Returns float ceil(A)
 
-== float round(float A) ==
+=== float round(float A) ===
 
 round
 
 Returns float round(A)
 
-== float degtorad(float/int deg) ==
+=== float degtorad(float/int deg) ===
 
 degtorad will convert degrees to radians
 
 Returns float
 
-== float radtodeg(float/int rad) ==
+=== float radtodeg(float/int rad) ===
 
 radtodeg will convert radians to degrees
 
 Returns float
 
-== float cos(float param) ==
+=== float cos(float param) ===
 
 cos will return the radian cosine
 
 Returns float
 
-== float sin(float param) ==
+=== float sin(float param) ===
 
 sin will return the radian sine
 
 Returns float
 
-== float tan(float param) ==
+=== float tan(float param) ===
 
 tan will return the radian tan (sin/cos)
 
 Returns float
 
-== float acos(float param) ==
+=== float acos(float param) ===
 
 acos will return the radian arc cosine
 
 Returns float
 
-== float asin(float param) ==
+=== float asin(float param) ===
 
 asin will return the radian arc sine
 
 Returns float
 
-== float atan(float param) ==
+=== float atan(float param) ===
 
 atan will return the radian arc tangent
 
 Returns float
 
-== float atan2(float x, float y) ==
+=== float atan2(float x, float y) ===
 
 atan will return the radian arc tangent of x / y
 
 Returns float
 
-== float log(float naturalOrBase, float value = null) ==
+=== float log(float naturalOrBase, float value = null) ===
 
 log will return the natural logarithm of 1 parameter, or (base, value) the logarithm to base
 
 Returns float
 
-== float min(float/int A, float/int B) ==
+=== float min(float/int A, float/int B) ===
 
 min will return the min of the 2 passed values
 
 Returns float / int min(A, B)
 
-== float max(float/int A, float/int B) ==
+=== float max(float/int A, float/int B) ===
 
 max will return the max of the 2 passed values
 
 Returns float / int max(A, B)
 
-== float clamp(float/int MIN, float/int VALUE, float/int MAX) ==
+=== float clamp(float/int MIN, float/int VALUE, float/int MAX) ===
 
 clamp will return the clamed value. clamp(min, val, max)
 
 Returns float/int value clamped to min, max
 
-== int randint(int lowerInclusive, int upper) ==
+=== int randint(int lowerInclusive, int upper) ===
 
 randint will return a random int from lower inclusive to upper.
 
 Returns int
 
-== float randfloat(float lowerInclusive, float upper) ==
+=== float randfloat(float lowerInclusive, float upper) ===
 
 randfloat will return a random float from lower inclusive to upper.
 
 Returns float
 
-== void randseed(int seed) ==
+=== void randseed(int seed) ===
 
 randseed will seed the random number generator
