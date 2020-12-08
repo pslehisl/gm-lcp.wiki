@@ -1,0 +1,31 @@
+= Functions =
+
+== array array(int size = 0) ==
+
+array will create a fixed size array object
+
+Returns array
+
+== int array.Size() ==
+
+Size will return the current size of the fixed array
+
+Returns int array size
+
+== void array.Resize(int size = 0) ==
+
+Resize will resize the array to a new size
+
+Returns null
+
+== void array.Shift(int delta) ==
+
+Shift will shift slide the array elements by a delta, nulls are shifted in
+
+Returns null
+
+== void array.Move(int dst, int src, int size) ==
+
+Move will perform a non destructive move on the array
+
+Returns null
