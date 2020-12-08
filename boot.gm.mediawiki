@@ -1,0 +1,329 @@
+= global =
+
+== Variables ==
+
+=== HUD Defines ===
+
+interaction types
+
+{|
+!Name!!Value
+|-
+|IT_NONE||0
+|-
+|IT_CONTINUE_GOBACK||5
+|}
+
+alignment types
+
+{|
+!Name!!Value
+|-
+|JT_TOP_LEFT||0
+|-
+|JT_MIDDLE_LEFT||1
+|-
+|JT_BOTTOM_LEFT||2
+|-
+|JT_TOP_CENTER||3
+|-
+|JT_MIDDLE_CENTER||4
+|-
+|JT_BOTTOM_CENTER||5
+|-
+|JT_TOP_RIGHT||6
+|-
+|JT_MIDDLE_RIGHT||7
+|-
+|JT_BOTTOM_RIGHT||8
+|}
+
+general type definitions
+
+{|
+!Name!!Value
+|-
+|GT_RESOURCE||0
+|-
+|GT_GAME_OBJECT||1
+|-
+|GT_WIDGET||2
+|}
+
+widget types
+
+{|
+!Name!!Value
+|-
+|WT_TEXT||0
+|-
+|WT_TEXTURE||1
+|-
+|WT_SLIDER||2
+|-
+|WT_OBJECT||3
+|-
+|WT_DUMMY||4
+|-
+|WT_TOGGLE||5
+|-
+|WT_ANIMATED_TEXTURE||6
+|}
+
+slider widget types (orientations)
+
+{|
+!Name!!Value
+|-
+|SO_HORIZ_LEFT||0
+|-
+|SO_HORIZ_RIGHT||1
+|-
+|SO_VERT_TOP||2
+|-
+|SO_VERT_BOTTOM||3
+|}
+
+toggle widgettypes
+
+{|
+!Name!!Value
+|-
+|WTT_TEXTURE||0
+|-
+|WTT_TEXT||1
+|-
+|WTT_TEXTURE_TWINSTATE||2
+|-
+|WTT_TEXT_TWINSTATE||3
+|}
+
+Overlay Styles
+
+{|
+!Name!!Value
+|-
+|OT_NONE||0
+|-
+|OT_CUSTOM||1
+|-
+|OT_ACCEPT||2
+|-
+|OT_CONTINUE||3
+|-
+|OT_SKIP||4
+|-
+|OT_BACK||5
+|-
+|OT_CANCEL||6
+|-
+|OT_BACK_ACCEPT||7
+|-
+|OT_BACK_CONTINUE||8
+|-
+|OT_CANCEL_ACCEPT||9
+|-
+|OT_BROWSE_ACCEPT||10
+|-
+|OT_BROWSE_BACK_ACCEPT||11
+|-
+|OT_BROWSE_BACK||12
+|-
+|OT_BROWSE_BACK_ZOOMIN||13
+|-
+|OT_ROTATE_ZOOMOUT||14
+|-
+|OT_ZOOMOUT||15
+|-
+|OT_BROWSE_CLEAR_ACCEPT||16
+|-
+|OT_CLEAR||17
+|-
+|OT_CLEAR_ACCEPT||18
+|-
+|OT_PLAYER_RECONFIG||19
+|-
+|OT_PLAYER_RECONFIG_NO_BACK||20
+|-
+|OT_PLAYER_RECONFIG_NO_HUMAN||21
+|}
+
+layout transition type
+
+{|
+!Name!!Value
+|-
+|TT_INSTANT||0
+|-
+|TT_FADEIN||1
+|-
+|TT_FADEOUT||2
+|-
+|TT_SLIDEIN||3
+|-
+|TT_SLIDEOUT||4
+|-
+|TT_EXPLODE||5
+|-
+|TT_IMPLODE||6
+|}
+
+texture address modes
+
+{|
+!Name!!Value
+|-
+|AM_WRAP||0
+|-
+|AM_MIRROR||1
+|-
+|AM_CLAMP||2
+|-
+|AM_BORDER||3
+|}
+
+split screen direction
+
+{|
+!Name!!Value!!Comment
+|-
+|SS_DIRECTION_H||0||horizontal
+|-
+|SS_DIRECTION_V||1||vertical
+|}
+
+gaugue types
+
+{|
+!Name!!Value!!Comment
+|-
+|HM_GAUGETYLE_1||0||surf resc-goo style - left is red right is green
+|-
+|HM_GAUGETYLE_2||1||machine meltdown style - right is green left is red
+|}
+
+gauge types - redefined because of typoes above!
+
+{|
+!Name!!Value!!Comment
+|-
+|HM_GAUGESTYLE_1||0||180 - surf resc-goo style - left is red right is green
+|-
+|HM_GAUGESTYLE_2||1||180 - machine meltdown style - right is green left is red
+|-
+|HM_GAUGESTYLE_3||2||360 - breakin out
+|}
+
+Defines for rumble levels
+
+low freq motor
+
+{|
+!Name!!Value!!Comment
+|-
+|RUM_GEN_SMALL||0||minimum rumble usng low frequency motor
+|-
+|RUM_GEN_MEDIUM||1||medium rumble usng low frequency motor
+|-
+|RUM_GEN_LARGE||2||maximum rumble usng low frequency motor
+|}
+
+{|
+!Name!!Value!!Comment
+|-
+|SHK_GEN_SMALL||0||small camera shake
+|-
+|SHK_GEN_MEDIUM||1||medium camera shake
+|-
+|SHK_GEN_LARGE||2||large camera shake
+|}
+
+=== table g_Unlockables ===
+
+Members:
+
+* mg_1 - Flippin Out - Action Figure
+* mg_43 - The Bouncers - Artwork
+* mg_5 - Inflatable Pants - Action Figure
+* mg_26 - Surf Resgoo - Artwork
+* mg_27 - Goo-ladiators - Action Figure
+* mg_32 - Pedal of Honor - Artwork
+* mg_13 - Rock Bottom - Artwork
+* mg_36 - Beats Me - Action Figure
+* mg_2 - Machine Meltdown - Action Figure
+* mg_17 - Surface Tension - Artwork
+* mg_19 - Jellyfish Jamboree - Action Figure
+* mg_44 - Jellyfish Swish - Artwork
+* mg_12 - Breakin Out - Action Figure
+* mg_42 - Rubble Rabble - Artwork
+* mg_11 - Blistering Barnacles - Action Figure
+* mg_10 - Flingin N Swingin - Artwork
+* mg_3 - Mother of Pearl - Artwork
+* mg_97 - Hook Line & Cheddar - Action Figure
+* mg_8 - Teathered & Weathered - Artwork
+* mg_46 - Loot Scootin - Action Figure
+
+Each member is a table with the following members:
+
+* int bronze - Events or score needed for bronze award
+* int silver - Events or score needed for silver award
+* int gold - Events or score needed for gold award
+* int type
+** 'type = 0' for event-triggered awards game specific - Action Figures
+** 'type = 1' for score-based awards at EndGame() - Artwork
+
+=== table g_rumbleResources ===
+
+{|
+!Key!!Value
+|-
+|RUM_GEN_SMALL||0.3
+|-
+|RUM_GEN_MEDIUM||0.6
+|-
+|RUM_GEN_LARGE||1.0
+|}
+
+=== table g_camShakeResources ===
+
+{|
+!Key!!Value
+|-
+|SHK_GEN_SMALL||"0000_shake_LP_small.ctx"
+|-
+|SHK_GEN_MEDIUM||"0000_shake_LP_medium.ctx"
+|-
+|SHK_GEN_LARGE||"0000_shake_LP_big.ctx"
+|}
+
+=== int g_debugMode ===
+
+{|
+!Name!!Value
+|-
+|g_debugMode||false
+|}
+
+=== int g_useNewHUD ===
+
+{|
+!Name!!Value
+|-
+|g_useNewHUD||true
+|}
+
+=== HUDisplayModule SBHUDisplayModule ===
+
+{|
+!Name!!Value
+|-
+|SBHUDisplayModule||GetHUDisplayModule()
+|}
+
+=== Layout defaultLayout ===
+
+{|
+!Name!!Value
+|-
+|defaultLayout||SBHUDisplayModule.AddLayout(...)
+|}
