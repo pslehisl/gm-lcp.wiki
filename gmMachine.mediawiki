@@ -1,0 +1,246 @@
+= global =
+
+== Functions ==
+
+=== string gmVersion() ===
+
+gmVersion will return the gmMachine version string.  version string is major type . minor type as a string and was added at version 1.1
+
+Returns string
+
+=== int typeId(variable var) ===
+
+typeId will return the type id of the passed var
+
+Returns integer type
+
+=== string typeName(variable var) ===
+
+typeName will return the type name of the passed var
+
+Return string
+
+=== int typeRegisterOperator(int typeid, string name, function func) ===
+
+typeRegisterOperator will register an operator for a type
+
+* name is one of
+** "getdot", "getdot", "getind", "setind", "add", "sub", "mul", "div", "mod", "inc", "dec", "bitor", "bitxor", "bitand", "shiftleft", "shiftright", "bitinv", "lt", "gt", "lte", "gte", "eq", "neq", "neg", "pos", "not"
+
+Returns 1 on success, otherwise 0
+
+=== int typeRegisterVariable(int typeid, string varname, variable var) ===
+
+typeRegisterVariable will register a variable with a type such that (type).varname will return the variable
+
+Returns 1 on success, otherwise 0
+
+=== int sysCollectGarbage(int forceFullCollect = false) ===
+
+sysCollectGarbage will run the garbage collector iff the current mem used is over the desired mem used
+
+* forceFullCollect - Optionally perform full garbage collection immediately if garbage collection is not disabled.
+
+Returns 1 if the gc was run, 0 otherwise
+
+=== int sysGetMemoryUsage() ===
+
+sysGetMemoryUsage will return the current memory used in bytes
+
+Returns int memory usage
+
+=== void sysSetDesiredMemoryUsageHard(int desired) ===
+
+sysSetDesiredMemoryUsageHard will set the desired memory useage in bytes.  when this is exceeded the garbage collector will be run.
+
+* desired - desired mem usage in bytes
+
+=== void sysSetDesiredMemoryUsageSoft(int desired) ===
+
+sysSetDesiredMemoryUsageSoft will set the desired memory useage in bytes.  when this is exceeded the garbage collector will be run.
+
+* desired - desired mem usage in bytes
+
+=== int sysGetDesiredMemoryUsageHard() ===
+
+sysGetDesiredMemoryUsageHard will get the desired memory useage in bytes. Note that this value is used to start garbage collection, it is not a strict limit.
+
+Returns int Desired memory usage in bytes.
+
+=== int sysGetDesiredMemoryUsageSoft() ===
+
+sysGetDesiredMemoryUsageSoft will get the desired memory useage in bytes. Note that this value is used to start garbage collection, it is not a strict limit.
+
+Returns int Desired memory usage in bytes.
+
+=== void sysSetDesiredMemoryUsageAuto(int enable) ===
+
+sysSetDesiredMemoryUsageAuto will enable auto adjustment of the memory limit(s) for subsequent garbage collections.
+
+* enable - enable or disable flag
+
+=== int sysGetStatsGCNumFullCollects() ===
+
+sysGetStatsGCNumFullCollects Return the number of times full garbage collection has occured.
+
+Returns int Number of times full collect has occured.
+
+=== int sysGetStatsGCNumIncCollects() ===
+
+sysGetStatsGCNumIncCollects Return the number of times incremental garbage collection has occured. This number may increase in twos as the GC has multiple phases which appear as restarts.
+
+Returns int Number of times incremental collect has occured.
+
+=== int sysGetStatsGCNumWarnings() ===
+
+sysGetStatsGCNumWarnings Return the number of warnings because the GC or VM thought the GC was poorly configured. If this number is large and growing rapidly, the GC soft and hard limits need to be configured better. Do not be concerned if this number grows slowly.
+
+Returns int Number of warnings garbage collect has generated.
+
+=== int sysTime() ===
+
+sysTime will return the machine time in milli seconds
+
+Returns int
+
+=== int doString(string script, int now = 1) ===
+
+doString will execute the passed gm script
+
+* now - set as true and the string will execute before returning to this thread
+
+Returns int thread id of thread created for string execution
+
+=== table globals() ===
+
+globals will return the globals table
+
+Returns table containing all global variables
+
+=== int threadTime() ===
+
+threadTime will return the thread execution time in milliseconds
+
+Returns int
+
+=== int threadId() ===
+
+threadId will return the thread id of the current executing script
+
+Returns int
+
+=== table threadAllIds() ===
+
+threadIds returns a table of thread Ids
+
+Returns table of thread Ids
+
+=== void threadKill(int threadId = 0) ===
+
+threadKill will kill the thread with the given id
+
+* threadId - 0 will kill this thread
+
+=== void threadKillAll(int killThisThread = false) ===
+
+threadKillAll will kill all the threads except the current one
+
+* killThisThread - will kill this thread if true
+
+=== int thread(function entryPoint, ...) ===
+
+thread will start a new thread
+
+* entryPoint - entry point of the thread
+* ... - parameters to pass to the entry function
+
+Returns int threadid
+
+=== void yield() ===
+
+yield will hand execution control to the next thread
+
+=== void exit() ===
+
+exit will kill this thread
+
+=== void assert(int expression) ===
+
+assert
+
+* expression - if true, will do nothing, if false, will cause an exception
+
+=== void sleep(int/float seconds) ===
+
+sleep will sleep this thread for the given number of seconds 
+
+=== void signal(variable var, int destThreadId = 0) ===
+
+signal will signal the given variable, this will unblock dest threads that are blocked on the same variable.
+
+* destThreadId - 0 will signal all threads
+
+=== variable block(...) ===
+
+block will block on all passed vars, execution will halt until another thread signals one of the block variables.
+
+* ... - vars
+
+Returns the unblocking var
+
+=== void stateSet(function func, ...) ===
+
+stateSet will collapse the stack to nothing, and push the passed functions.
+
+* func - new state function to execute
+* ... - params for new state function
+
+=== void stateSetOnThread(int threadId, function func, ...) ===
+
+stateSetOnThread will collapse the stack of the given thread id to nothing, and push the passed functions.
+
+* threadId - thread id
+* func - new state function to execute
+* ... - params for new state function
+
+=== function/null stateGet(int threadId = 0) ===
+
+stateGet will return the function on the bottom of this threads execution stack iff it was pushed using stateSet
+
+* threadId - Optional Id of thread to get state on.
+
+Returns function / null
+
+=== function/null stateGetLast(int threadId = 0) ===
+
+stateGetLast will return the last state function of this thread
+
+* threadId - Optional Id of thread to get last state on.
+
+Returns function / null
+
+=== void stateSetExitFunction(function func) ===
+
+stateSetExitFunction will set an exit function for this state, that will be called with no parameters if this thread switches state
+
+=== int tableCount(table t) ===
+
+tableCount will return the number of elements in a table object
+
+Returns int
+
+=== table tableDuplicate(table t) ===
+
+tableDuplicate will duplicate the passed table object
+
+Returns table
+
+=== void print(...) ===
+
+print will print the given vars to the print handler.  passed strings are concatinated together with a seperating space.
+
+* ... - strings
+
+=== void format(string) ===
+
+format (like sprintf, but returns a string) %d, %s, %f, %c, %b, %x, %e
