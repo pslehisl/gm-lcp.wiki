@@ -1,0 +1,192 @@
+= system =
+
+== Functions ==
+
+=== int system.Exec(string params, ...) ===
+
+Exec will execute a system command
+
+* params will be concatinated together with a single space to form the final system command string
+
+Returns integer value returned from system exec call, -1 on error
+
+=== int system.DoFile(string filename, int now = 1) ===
+
+DoFile will execute the gm script in the named file
+
+* now - 1 will execute string before returning, 0 will execute later.
+
+Returns thread id of new thread created to execute file
+
+=== file system.File() ===
+
+File will create a file object
+
+Returns file object
+
+=== int system.FileExists(string filename) ===
+
+FileExists will test to see if a file exists
+
+Returns 1 if the file exists, otherwise 0
+
+=== fileFind system.FileFindFirst(string filesearch) ===
+
+FileFindFirst will start a file search will test to see if a file exists
+
+* filesearch - may contain wildcards, eg, `c:\temp\*.txt`
+
+Returns fileFind object.  fileFind object has .filename and .size member
+
+=== fileFind system.FileFindNext(fileFind object) ===
+
+* object - returned by FileFindFirst call or FileFindNext call
+
+Returns fileFind object
+
+=== fileInfo system.FileInfo(string path) ===
+
+FileInfo will return a file info object that has readonly members for .creationDate
+
+Returns fileInfo object, fileInfo object has a .creationTime, .accessedTime, .modifiedTime and a .size
+
+=== int system.CreateFolder(string path) ===
+
+CreateFolder will create a file path if it does not already exist
+
+Returns int 0 on failure, 1 on successful create, 2 if folder already exists
+
+=== int system.DeleteFolder(string path, int removeSubfilesAndFolders = 0) ===
+
+DeleteFolder will remove a file path
+
+Returns int 1 on success, 0 con failure
+
+=== int system.Time() ===
+
+Time will return a unix style time_t as an int
+
+Returns the current time
+
+=== string system.FormatTime(int time = -1, string format = "%A %d %B %Y, %I:%M:%S %p") ===
+
+FormatTime will take a int (time_t) value and format according to the passed format string.
+
+* time is a (time_t) to be converted to a string, passing -1 gets current time
+* format is the format string to use.
+** %a : Abbreviated weekday name
+** %A : Full weekday name
+** %b : Abbreviated month name
+** %B : Full month name
+** %c : Date and time representation appropriate for locale
+** %d : Day of month as decimal number (01 – 31)
+** %H : Hour in 24-hour format (00 – 23)
+** %I : Hour in 12-hour format (01 – 12)
+** %j : Day of year as decimal number (001 – 366)
+** %m : Month as decimal number (01 – 12)
+** %M : Minute as decimal number (00 – 59)
+** %p : Current locale’s A.M./P.M. indicator for 12-hour clock
+** %S : Second as decimal number (00 – 59)
+** %U : Week of year as decimal number, with Sunday as first day of week (00 – 53)
+** %w : Weekday as decimal number (0 – 6; Sunday is 0)
+** %W : Week of year as decimal number, with Monday as first day of week (00 – 53)
+** %x : Date representation for current locale
+** %X : Time representation for current locale
+** %y : Year without century, as decimal number (00 – 99)
+** %Y : Year with century, as decimal number
+** %z, %Z : Time-zone name or abbreviation; no characters if time zone is unknown
+** %% : Percent sign
+
+Returns the time as a string.
+
+= file =
+
+== Functions ==
+
+=== int file.Open(string filename, int readonly = 1) ===
+
+Open will open a file in binary mode
+
+Returns 1 if the open was successful, 0 otherwise
+
+=== int file.OpenText(string filename, int readonly = 1) ===
+
+OpenText will open a file in text mode
+
+Returns 1 if the open was successful, 0 otherwise
+
+=== void file.Close() ===
+
+Close will close a file
+
+=== int file.IsOpen() ===
+
+IsOpen will test to see if a file is open
+
+Returns 1 if the file is open, 0 otherwise
+
+=== int file.Seek() ===
+
+Seek NOT YET IMPLEMENTED
+
+=== int file.Tell() ===
+
+Tell will return the current cursor position of the file
+
+Returns int the current cursor position, -1 on error
+
+=== string file.ReadLine(int keep = 0) ===
+
+ReadLine will read a line of text from the file.
+
+* keep - 1 will keep the "\n" char on the line, otherwise it is removed
+
+Returns string, or null on eof
+
+=== int file.ReadChar() ===
+
+ReadChar will read a char from the file
+
+Returns int char or null on eof
+
+=== int file.WriteString(string str) ===
+
+WriteString will write a string to the file
+
+Returns 1 on success, null on error
+
+=== int file.WriteChar(int char) ===
+
+WriteChar will write a char to the file
+
+Returns 1 on success, null on error
+
+= fileFind =
+
+== Variables ==
+
+=== string fileFind.filename ===
+
+=== int fileFind.size ===
+
+== Functions ==
+
+=== int fileFind.GetAttribute(int charAttribute) ===
+
+GetAttribute will test a file attribute.
+
+* charAttribute = 'r' readonly, 'a' archive, 's' system, 'h' hidden, 'c' compressed, 'd' directory
+
+Returns 1 if the attribute is set, 0 otherwise
+
+= fileInfo =
+
+== Variables ==
+
+=== int creationTime ===
+
+=== int accessedTime ===
+
+=== int modifiedTime ===
+
+=== int size ===
