@@ -10,6 +10,10 @@ unconfirmed name. possibly displayModule?
 
 === Layout HUDisplayModule.GetExitLayout() ===
 
+=== float[2] HUDisplayModule.GetResolution() ===
+
+* [0] is width, [1] is height
+
 === void HUDisplayModule.SetMessagesOn(int on) ===
 
 Turn HUD logging messages on/off
@@ -18,8 +22,67 @@ Turn HUD logging messages on/off
 
 unconfirmed name
 
+== Functions ==
+
+=== Widget Layout.AddWidget(string name, int type, int depth = ?) ===
+
+* type is one of the WT_* values from boot.gm
+* depth determines render order, lower depth = render earlier (0 = render first)
+
+=== Widget Layout.DuplicateWidget(string name, string duplicateName) ===
+
+=== Widget Layout.GetWidget(string name) ===
+
+= Object =
+
+unconfirmed name. possibly GameObject?
+
+= Widget =
+
+unconfirmed name
+
+== Functions ==
+
+=== string Widget.GetText() ===
+
+=== void Widget.SetAlpha(float alpha)<br>void Widget.SetAlpha(float unknown, float unknown) ===
+
+=== void Widget.SetDimensions(float width, float height) ===
+
+=== void Widget.SetJustify(int justify) ===
+
+* justify is one of the JT_* values from boot.gm
+
+=== void Widget.SetPosition(float x, float y) ===
+
+=== void Widget.SetRGB(int r, int g, int b) ===
+
+=== void Widget.SetScale(float scale)<br>void Widget.SetScale(float unknown, float unknown) ===
+
+=== void Widget.SetText(string text) ===
+
+=== void Widget.SetTexture(string name) ===
+
+=== void Widget.SetTextureUV(float x1, float y1, float x2, float y2) ===
+
+=== void Widget.SetUseLayout(int useLayout) ===
+
+* useLayout - true or false
+
+=== void Widget.SetVisible(int visible) ===
+
+* visible - true or false
+
 = global =
 
 == Functions ==
 
+=== void DebugText(int x, int y, string text) ===
+
+=== int ExistsObject(string name) ===
+
 === HUDisplayModule GetHUDisplayModule() ===
+
+=== Object GetObject(string name) ===
+
+=== Layout GetSplitsLayout() ===
