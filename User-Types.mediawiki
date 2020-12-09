@@ -34,6 +34,14 @@ unconfirmed name
 
 === Vector3 GetPosition() ===
 
+=== void IRenderEnable(int enable) ===
+
+=== void IRenderObjectTint(int enable, int r, int g, int b, int a) ===
+
+=== void PlayAnimation(string name) ===
+
+=== void SetThinkWhenVisible(int enable) ===
+
 = HUDisplayModule =
 
 unconfirmed name. possibly displayModule?
@@ -79,6 +87,34 @@ unconfirmed name. possibly displayLayout?
 
 === void Layout.SetVisible(int visible) ===
 
+= Player =
+
+unconfirmed name
+
+== Variables ==
+
+=== string Player.m_1stTeamMate ===
+
+=== string Player.m_2ndTeamMate ===
+
+=== string Player.m_safeName ===
+
+=== int Player.m_score ===
+
+=== int Player.m_startPos ===
+
+=== int Player.m_teamIndex ===
+
+== Functions ==
+
+=== string Player.GetClumpResourceName() ===
+
+=== int Player.GetGamepadIndex() ===
+
+=== string Player.GetName() ===
+
+=== string Player.GetZone() ===
+
 = Resource =
 
 unconfirmed name
@@ -87,6 +123,8 @@ unconfirmed name
 
 === int Resource.IsLoaded() ===
 
+=== void Resource.Play() ===
+
 = SBLevel =
 
 global variable
@@ -94,6 +132,14 @@ global variable
 == Functions ==
 
 === float[2] SBLevel.GetScreenPos(Vector3 pos, int viewport)<br>float[2] SBLevel.GetScreenPos(GameObject obj, int viewport) ===
+
+=== Player SBLevel.GetPlayer(int index) ===
+
+=== int SBLevel.GetProgressiveScore(Player player) ===
+
+=== void SBLevel.SetLastGameScore(Player player, float score) ===
+
+=== void SBLevel.SetProgressiveScore(Player player, int score) ===
 
 = Widget =
 
@@ -144,6 +190,12 @@ unconfirmed name
 === void Widget.SetJustify(int justify) ===
 
 * justify is one of the JT_* values from boot.gm
+
+=== void Widget.SetObject(string objectName) ===
+
+=== void Widget.SetObjectRot(float x, float y, float z) ===
+
+=== void Widget.SetObjectScale(float x, float y, float z) ===
 
 === void Widget.SetParentAnchorPoint(float x, float y) ===
 
@@ -200,11 +252,15 @@ unconfirmed name
 
 == Functions ==
 
+=== void BlockAllOtherThreads() ===
+
 === void CameraPop(int viewport, float popTime) ===
 
 === void CameraPush(int viewport, Camera cam) ===
 
 === float[2] ClampToScreenSafe(float x, float y, float unknown) ===
+
+=== string CreateGameObjectSimple(string name, string zone) ===
 
 === string CreateObject(string name) ===
 
@@ -222,9 +278,49 @@ unconfirmed name
 
 === int IsZonePlayable(string name) ===
 
+=== void ObjectForcePosition(string name, string unknown, int unknown = ?) ===
+
 === void PlaySound(string name, float unknown = ?, int unknown = ?) ===
 
 * int unknown is a bool
+
+=== void PlaySoundVO(int priority, int unknown, string unknown1, string unknown2, string unknown3) ===
+
+* unknown is bool
+
+=== void SBAwardBronze(int type) ===
+
+=== void SBAwardGold(int type) ===
+
+=== void SBAwardSilver(int type) ===
+
+=== void SBEndTieBreak(string name) ===
+
+=== int SBGetCurrentProfileType() ===
+
+=== int SBIsLevelGoldUnlocked(string levelID) ===
+
+=== int SBIsPlayThruTypeBronze() ===
+
+=== int SBIsPlayThruTypeGold() ===
+
+=== int SBIsPlayThruTypeSilver() ===
+
+=== int SBIsTieBreakerPlayedAsAudition() ===
+
+=== void SBShowFinalUnlockScreen() ===
+
+=== void SBSetState(int unknown, int unknown) ===
+
+=== void SBStopLevelModule() ===
+
+=== void SBUnlockLevel(string levelID) ===
+
+=== void SBUnlockMovieMaker() ===
+
+=== Resource ScreenFxCreate(string name) ===
+
+=== void StopAllSounds() ===
 
 === Resource SysLoadResource(string rc, string type) ===
 
