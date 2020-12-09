@@ -798,3 +798,43 @@ Returns bool
 
 === void HUDScoreEffectPulseThread(Layout a_layout, Widget a_widget, string a_format, int a_value) ===
 
+=== void HUDScoreEffectCountThread(Layout a_layout, Widget a_widget, string a_format, int a_base, int a_target, int a_timeMax) ===
+
+=== void HUDScoreEffectSmashThread(Layout a_layout, Widget a_widget, string a_format, int a_value) ===
+
+=== void HUDScoreEffectThreadKill(Layout a_layout, Widget a_widget, int a_threadID) ===
+
+=== Widget HUDWidgetGetDuplicate(Layout a_layout, Widget a_widget, int a_create, int a_num) ===
+
+* a_create is bool
+
+=== string GetHeadTextureCoords(string a_playerName) ===
+
+=== string GetHeadTextureFilename(string a_playerName) ===
+
+=== string GetGaugeBackgroundFilename(int a_type) ===
+
+* a_type is one of the HM_GAUGESTYLE_* values
+
+=== string GetGaugePointerFilename(int a_type) ===
+
+* a_type is one of the HM_GAUGESTYLE_* values
+
+=== int GetGaugeRadius(int a_type) ===
+
+* a_type is one of the HM_GAUGESTYLE_* values
+
+=== int GetGaugeAngle(int a_type) ===
+
+* a_type is one of the HM_GAUGESTYLE_* values
+
+=== void SlideHUDWidget(Widget a_widget, int a_axis, float a_slideDistance, float a_slideSpeed) ===
+
+slide HUD widget by moving along x or y axis
+
+* a_widget - widget to slide
+* a_axis - int - 0 = X axis, 1 = Y axis
+* a_slideDistance - float - slide amount in unit length, -ve goes left on x-axis and up on y-axis
+* a_slideSpeed - float speed in which to scroll widget
+
+Returns null
