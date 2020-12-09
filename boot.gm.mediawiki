@@ -327,3 +327,145 @@ Each member is a table with the following members:
 |-
 |defaultLayout||SBHUDisplayModule.AddLayout(...)
 |}
+
+=== table DPrintData ===
+
+Members:
+
+* int x
+* int y
+* string text
+
+=== table LPrintData ===
+
+Members:
+
+* int x
+* int y
+* array textArray
+* int linesUsed
+* int timeLastPrint
+* function Init()
+* function ShiftUp()
+
+== Functions ==
+
+=== Widget AddTimerWidget(string a_hudItemName, float a_x, float a_y, int a_justify) ===
+
+Adds a timer text widget for in game timer
+
+* a_hudItemName - the hud element name thats associated with GameTimer()
+* a_x - x coordinate 0.0 - 1.0
+* a_y - y coordinate 0.0 - 1.0
+* a_justify:
+
+{|
+!VALUE!!JUSTIFICATION
+|-
+|JT_TOP_LEFT||TOP LEFT (default)
+|-
+|JT_MIDDLE_LEFT||MIDDLE LEFT
+|-
+|JT_BOTTOM_LEFT||BOTTOM LEFT
+|-
+|JT_TOP_CENTER||TOP CENTER
+|-
+|JT_MIDDLE_CENTER||MIDDLE CENTER
+|-
+|JT_BOTTOM_CENTER||BOTTOM CENTER
+|-
+|JT_TOP_RIGHT||TOP RIGHT
+|-
+|JT_MIDDLE_RIGHT||MIDDLE RIGHT
+|-
+|JT_BOTTOM_RIGHT||BOTTOM RIGHT
+|}
+
+=== Widget AddSplitScreen(string a_hudName, float a_x, float a_y, int a_direction, float a_length) ===
+
+Adds a timer text widget for in game timer
+
+* a_hudName - name of splitscreen hud element
+* a_x - x coordinate 0.0 - 1.0
+* a_y - y coordinate 0.0 - 1.0
+* a_direction:
+
+{|
+!VALUE!!DIRECTION
+|-
+|SS_DIRECTION_H||HORIZONTAL(default)
+|-
+|SS_DIRECTION_V||VERTICAL
+|}
+
+* a_length - length 0.0 - 1.0
+
+Returns splitscreen widget
+
+=== void UpdatePlayerScore(string a_player, string a_score) ===
+
+Update player score
+
+* a_player - name of hud element
+* a_score - string score
+
+Returns null
+
+=== void DPrint(string text, int x, int y) ===
+
+DPrint will print to a small console window in the game
+
+Returns null
+
+=== void LPrint(string text, int x, int y) ===
+
+LPrint will print to a small console window in the game. The text will scroll offscreen over time. 
+
+Returns null
+
+=== Object GetSyncObject(string name) ===
+
+GetSyncObject will get the named object, and wait on it if it is not yet loaded
+
+Returns object or null if the object does not exist
+
+=== table ParseListParam(string stringData, string typeToParse = "float", string tokenSeparator = ",") ===
+
+Parses a string list and returns a table of items e.g. a string "1.0, 2.0, 34.5" will return the separte floats in a table. A list of strings, int, or floats my be returned. Default is float.
+
+* stringData - string containing ints, floats, or strings to extract
+* typeToParse - valid values are "int", "float", "string". Default is "float".
+* tokenSeparator - character used to separate elements. Default is the comma (,)
+
+Returns table
+
+=== table ParseListParam2(string stringData, string typeToParse = "float", string tokenSeparator = ",") ===
+
+Parses a string list and returns a table of items e.g. a string "1.0, 2.0, 34.5" will return the separte floats in a table. A list of strings, int, or floats my be returned. Default is float.
+
+This version differs from the original ParseListParam in that the key is the string with value set to the order the string was in the original list. Should have done it this way in the first place. More useful.
+
+* stringData - string containing ints, floats, or strings to extract
+* typeToParse - valid values are "int", "float", "string". Default is "float".
+* tokenSeparator - character used to separate elements. Default is the comma (,)
+
+Returns table
+
+=== void ArrayAppend(array targetArray, variable item) ===
+
+Appends item to target array
+
+* targetArray - target array.
+* item - item to append
+
+Returns null
+
+=== void ArrayInitDataList(array targetArray, string dataList, string dataType) ===
+
+Init an array with list of string data formatted to string, float or int
+
+* targetArray - target array.
+* dataList - string data in format e.g. "1.0, 5.0, 7.0" for floats. ints and strings are also possible
+* dataType - "string", "int", or "float"
+
+Returns null
