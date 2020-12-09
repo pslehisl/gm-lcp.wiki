@@ -330,7 +330,7 @@ Each member is a table with the following members:
 
 === table DPrintData ===
 
-Members:
+Variables:
 
 * int x
 * int y
@@ -338,15 +338,18 @@ Members:
 
 === table LPrintData ===
 
-Members:
+Variables:
 
 * int x
 * int y
 * array textArray
 * int linesUsed
 * int timeLastPrint
-* function Init()
-* function ShiftUp()
+
+Functions:
+
+* void Init()
+* void ShiftUp()
 
 == Functions ==
 
@@ -469,3 +472,98 @@ Init an array with list of string data formatted to string, float or int
 * dataType - "string", "int", or "float"
 
 Returns null
+
+=== Resource LoadResource(string rc, string type) ===
+
+=== void WaitForZoneToLoad(string a_zoneName) ===
+
+blocks until given zone is playable
+
+* a_zoneName - name of zone to wait on
+
+Returns null
+
+=== void WaitForLoadingScreen(string a_zoneName) ===
+
+blocks until given zone is playable and Loading screen has finished
+
+* a_zoneName - name of zone to wait on
+
+Returns null
+
+=== void PlayTrackedCamEvent(string a_cam, int a_viewPort = 0, string a_track = null, float a_popTime = null) ===
+
+will push a tracked camera, play its track and pop the camera when it has finished
+
+* a_cam - string name of camera object
+* a_viewPort - optional int viewport index to push camera to, default is 0.
+* a_track - optional string name of Camera Track Resource to play, default is null to use the camera's current track.
+* a_popTime - option float CameraPop lerp time for smoothing transition back from event track.
+
+Returns null
+
+=== void PlayCutScene(string a_name, string a_fades, string a_roles) ===
+
+play the named cutscene object, creating it if it is a template. This call blocks until the cutscene has finished playing
+
+* a_name - string name of cutscene object
+* a_fades - string of 4 zeroes or ones, each indicating whether a start in, start out, end in, or end out fade should occur.
+* a_roles - string of role assignments of the form "role1=player1,role2=player4" etc. roles should be a dynamic actor's alias from the cutscene CSR file, and the players should be one of the player prefixes (e.g. pat, bob, etc).
+
+Returns null
+
+=== table Timer(float time) ===
+
+Use this to set off a Global Timer
+
+* time - float - time in seconds
+
+Returns Signal Handle when time expires
+
+Table variables:
+
+* float m_time
+* int m_startTime
+* int m_thread
+
+Table functions:
+
+* void Wait()
+* void Reset()
+** Use this to reset the timer
+* int Exists()
+** Use this to test if the Timer still exists
+* float Time()
+** Use this to return the Current Time
+* float TimeLeft()
+** Use this to return the Current Time Left
+
+=== table GameTimer(string hudItemName, int timeLimit, function func_callBack_TimeUp, int a_doCountdown) ===
+
+A generic countdown timer
+
+Table variables:
+
+* string m_hudItemName
+* int m_timeLimit
+* function m_func_callBack_TimeUp
+* string m_timeString
+* int m_currTime
+* int m_threadId_Wait
+* int m_displayedTime
+
+Table functions:
+
+* void SetTime(int time)
+** time - time in milliseconds
+* void Wait(int maxTime)
+* int TimeLeft()
+* int TimeElapsed()
+* void Start()
+* void Pause()
+* void Stop()
+* void Resume()
+* void Reset()
+* void Visible(int _visible)
+* void SetCountdown(int a_enable)
+
