@@ -1,3 +1,29 @@
+= Animation =
+
+unconfirmed name. Possibly AnimInstance? Maybe extends from GameObject?
+
+=== float Animation.GetDuration() ===
+
+=== float Animation.GetTime() ===
+
+=== ? Animation.SetBlendOutAfter(?) ===
+
+=== ? Animation.SetCycle(?) ===
+
+=== ? Animation.SetEvents(?) ===
+
+=== void Animation.SetProgress(float progress) ===
+
+=== ? Animation.SetReverse(?) ===
+
+=== ? Animation.SetRootRotation(?) ===
+
+=== ? Animation.SetSpeed(?) ===
+
+=== ? Animation.SetTarget(?) ===
+
+=== void Animation.Stop() ===
+
 = Camera =
 
 unconfirmed name
@@ -5,6 +31,26 @@ unconfirmed name
 == Functions ==
 
 === int Camera.CameraGetMode() ===
+
+* 8 - tracked camera
+
+=== ? Camera.CameraRestore(?) ===
+
+=== ? Camera.CameraSetMode(?) ===
+
+=== ? Camera.CameraShake(?) ===
+
+=== void Camera.CameraStopTracking(GameObject obj = ?) ===
+
+Stop tracking object
+
+=== void Camera.CameraTrack(GameObject obj, int unknown = ?) ===
+
+Start tracking object
+
+* unknown is bool
+
+=== void Camera.CameraUpdate() ===
 
 === int Camera.TrackCam_IsNotOnViewPort() ===
 
@@ -34,15 +80,19 @@ unconfirmed name
 
 == Functions ==
 
-=== Vector3 GetPosition() ===
+=== Vector3 GameObject.GetPosition() ===
 
-=== void IRenderEnable(int enable) ===
+=== void GameObject.IRenderEnable(int enable) ===
 
-=== void IRenderObjectTint(int enable, int r, int g, int b, int a) ===
+=== void GameObject.IRenderObjectTint(int enable, int r, int g, int b, int a) ===
 
-=== void PlayAnimation(string name) ===
+=== int GameObject.IsValid() ===
 
-=== void SetThinkWhenVisible(int enable) ===
+=== Animation GameObject.PlayAnimation(string name) ===
+
+=== void GameObject.SetThinkWhenVisible(int enable) ===
+
+=== void GameObject.StopAnimations(float unknown = ?) ===
 
 = HUDisplayModule =
 
@@ -56,7 +106,7 @@ unconfirmed name. possibly displayModule?
 
 === Layout HUDisplayModule.GetExitLayout() ===
 
-=== Layout HUDisplayModule.GetLayout() ===
+=== Layout HUDisplayModule.GetLayout(string name = ?) ===
 
 === float[2] HUDisplayModule.GetResolution() ===
 
@@ -76,6 +126,8 @@ unconfirmed name. possibly displayLayout?
 
 == Functions ==
 
+=== ? Layout.Activate(?) ===
+
 === Widget Layout.AddWidget(string name, int type, int depth = ?) ===
 
 * type is one of the WT_* values from boot.gm
@@ -83,15 +135,61 @@ unconfirmed name. possibly displayLayout?
 
 === void Layout.CacheResource(string name) ===
 
-=== Widget Layout.DuplicateWidget(string name, string duplicateName) ===
+=== Widget Layout.DuplicateWidget(string name, string duplicateName, int newIndex? = ?) ===
+
+=== string Layout.GetBackLayoutName() ===
+
+=== ? Layout.GetFade(?) ===
+
+=== ? Layout.GetEnterTransition(?) ===
+
+=== ? Layout.GetExitTransition(?) ===
+
+=== ? Layout.GetJustify(?) ===
+
+=== string Layout.GetName() ===
+
+=== ? Layout.GetState(?) ===
+
+=== float Layout.GetVerticalSpacing() ===
 
 === Widget Layout.GetWidget(string name) ===
 
+=== int Layout.GetWidgetIndex(string name) ===
+
+=== ? Layout.IsVisible(?) ===
+
+=== ? Layout.RemoveAllWidgets(?) ===
+
+=== void Layout.RemoveWidget(Widget widget) ===
+
+=== void Layout.SetEnterTransition(int type) ===
+
+* type is one of the TT_* values from boot.gm
+
+=== void Layout.SetExitTransition(int type) ===
+
+* type is one of the TT_* values from boot.gm
+
+=== void Layout.SetFade(float fade, float time? = ?) ===
+
+=== void Layout.SetInteractType(int type) ===
+
+* type might be one of the IT_* values from boot.gm?
+
+=== void Layout.SetJustify(int justify) ===
+
+* justify is one of the JT_* values from boot.gm
+
+=== void Layout.SetVerticalSpacing(float spacing) ===
+
 === void Layout.SetVisible(int visible) ===
+
+=== void Layout.SetWidgetsVisible(int visible) ===
 
 = Player =
 
-unconfirmed name
+unconfirmed name. Extends from GameObject
 
 == Variables ==
 
@@ -125,7 +223,11 @@ unconfirmed name
 
 === int Resource.IsLoaded() ===
 
+=== int Resource.IsResourceValid() ===
+
 === void Resource.Play() ===
+
+=== void Resource.Release() ===
 
 = SBLevel =
 
@@ -157,6 +259,8 @@ unconfirmed name
 
 === void Widget.Destroy() ===
 
+=== float Widget.GetAlpha() ===
+
 === float[2] Widget.GetDimensions() ===
 
 === float[2] Widget.GetExtents() ===
@@ -174,6 +278,10 @@ unconfirmed name
 === int Widget.IsDisabled() ===
 
 === int Widget.IsVisible() ===
+
+=== void Widget.SetAddressMode(int addressMode) ===
+
+* addressMode is one of the AM_* values from boot.gm
 
 === void Widget.SetAlpha(float alpha, float time = ?) ===
 
@@ -208,7 +316,7 @@ unconfirmed name
 * x is bool
 * y is bool
 
-=== void Widget.SetRGB(int r, int g, int b, float alpha = ?) ===
+=== void Widget.SetRGB(int r, int g, int b, float time = ?) ===
 
 === void Widget.SetRock(float unknown, float unknown, float unknown) ===
 
@@ -218,11 +326,15 @@ unconfirmed name
 
 === void Widget.SetScaleXY(float x, float y, float timeX = ?, float timeY = ?) ===
 
-=== void Widget.SetShadowColor(int r, int g, int b, int a) ===
+=== void Widget.SetShadowColor(int r, int g, int b, int a = ?) ===
 
 === void Widget.SetShadowOffset(float x, float y) ===
 
 === void Widget.SetStyle(int style) ===
+
+* 0 - default
+* 2 - shadow
+* 4 - crisp
 
 === void Widget.SetText(string text)<br>void Widget.SetText(int stringTableID, int stringID) ===
 
@@ -231,6 +343,8 @@ unconfirmed name
 * Returns bool
 
 === void Widget.SetTextureUV(float x1, float y1, float x2, float y2)<br>void Widget.SetTextureUV(string coords) ===
+
+=== void Widget.SetTextWrapMultiplier(float mult) ===
 
 === void Widget.SetThrob(float unknown, float unknown, float unknown) ===
 
