@@ -119,13 +119,15 @@ unconfirmed name
 
 === float Widget.GetRotation() ===
 
+=== float[2] Widget.GetScale() ===
+
 === string Widget.GetText() ===
 
 === int Widget.IsDisabled() ===
 
 === int Widget.IsVisible() ===
 
-=== void Widget.SetAlpha(float alpha)<br>void Widget.SetAlpha(float unknown, float unknown) ===
+=== void Widget.SetAlpha(float alpha, float time = ?) ===
 
 === void Widget.SetCharSpacing(int spacing) ===
 
