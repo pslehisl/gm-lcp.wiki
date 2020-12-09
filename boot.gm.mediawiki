@@ -941,3 +941,83 @@ Simply queue the required resources, and loading screen module will block until 
 * a_texturePanePrefix defines prefix of level specific help images for use in scrolling panes
 
 Return true if we want the OnLoadingScreenUpdate GM method to be called per frame, false otherwise
+
+=== void OnLoadingScreenDestroy() ===
+
+called on destruction of loading screen, must unload unwanted texture data 
+
+=== int AreLoadingScreenResourcesLoaded() ===
+
+Returns bool
+
+=== int IsLoadedResourceValid(string a_resourceName, string a_resourceType) ===
+
+=== int SetupLoadingScreenPane(Layout a_layout, Widget a_paneWidget, int a_paneIndex, string a_texturePanePrefix, int a_levelNum) ===
+
+this is called to set up each scrolling help pane in the loading screen
+
+It would be nice to have this method in the level specific scripts, but they're not loaded yet! So for now we rely on naming conventions, rather than bother parsing the level loading screen scripts early..
+
+* a_layout the loading screen layout
+* a_paneWidget the parent widget that items should be added to
+* a_paneIndex defines the pane we're creating..
+* a_texturePanePrefix defines prefix of level specific help images for use in scrolling panes 
+* a_levelNum the integer ID of the level being loaded
+
+Returns bool
+
+=== int OnFrontEndLoadingScreenUpdate(Layout a_layout, float a_dt, int a_helpStringTableEntry) ===
+
+called per frame from the front end loading screen only
+
+* a_layout the loading screen layout
+* a_dt delta time since last frame update
+* a_helpStringTableEntry the next help text tip to display, use -1 to indicate clear existing text!
+
+Returns true if the input help string table was displayed
+
+=== void OnLoadingScreenUpdate(Layout a_layout, float a_dt, int a_panePrefix) ===
+
+called per frame from the loading screen, but only if true was returned from method CollectLoadingScreenResources
+
+* a_layout the loading screen layout
+* a_dt delta time since last frame update
+* a_panePrefix prefix of scrolling help panes
+
+=== void SetupLoadingScreenBackground(Layout a_layout, string a_tl, string a_tr, string a_bl, string a_br, int a_mirrorU) ===
+
+=== int SetupLoadingScreen(Layout a_layout, int a_levelNum, int a_levelNameStringTable, int a_levelNameStringId, int a_panePrefix, int a_teamConfiguration, string a_highScoreString, int a_groupIndex) ===
+
+invoked from the codes loading screen module to perform any custom initialisation of loading screen            
+
+!NOTE!: queue any required resources in CollectLoadingScreenResources (they will be loaded before getting here)
+
+* a_layout the loading screen layout
+* a_levelNum the integer ID of the level being loaded
+* a_levelNameStringTable, a_levelNameStringId define string table/string id of the level name string
+* a_teamConfiguration defines type of team configuration: 0 = undefined, 2 = 2v2, 3 = 3v1, 4 = free for all
+
+Returns true to go and add all the normal loading screen widgets, false to only use the widgets defined in this method
+
+=== int SetupBasicLoadingScreen(Layout a_layout, int a_levelNum, int a_levelNameStringTable, int a_levelNameStringId, int a_groupIndex) ===
+
+similar to SetupLoadingScreen, except called specifically for non-audition levels
+
+Returns bool
+
+=== void SetupDefaultLoadingStylePane(Layout a_layout, Widget a_paneWidget, string a_texName, int a_stringTableMajor, int a_stringTableMinor) ===
+
+provides default setup method for loading screen information panes
+
+clients may choose to not call this and set up the panel their own way
+
+=== int SetupLoadingScreenContinue(Layout a_layout, int a_levelNum) ===
+
+invoked from the codes loading screen module when it reaches the 'press button to continue' state widgets may be added to the screen as required
+
+!NOTE!: queue any required resources in CollectLoadingScreenResources (they will be loaded before getting here)
+
+* a_layout the loading screen layout
+* a_levelNum the integer ID of the level being loaded
+
+Returns true to go and add all the normal continue loading screen widgets, false to only use the widgets defined in this method
