@@ -16,6 +16,8 @@ unconfirmed name
 
 === void Camera.TrackCam_SetLooping(int looping) ===
 
+=== void Camera.TrackCam_Stop() ===
+
 = CutScene =
 
 unconfirmed name
@@ -310,6 +312,8 @@ unconfirmed name
 
 === void SBShowFinalUnlockScreen() ===
 
+=== void SBSetPadRumble(int unknown, float level, float decay, int gamepadIndex) ===
+
 === void SBSetState(int unknown, int unknown) ===
 
 === void SBStopLevelModule() ===
@@ -323,6 +327,12 @@ unconfirmed name
 === void StopAllSounds() ===
 
 === Resource SysLoadResource(string rc, string type) ===
+
+* rc is resource name
+* known values for type:
+** "animation"
+** "camtrack"
+** "texture"
 
 === variable WaitOnLoadingScreenFinished() ===
 
