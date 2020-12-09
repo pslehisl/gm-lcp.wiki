@@ -1,3 +1,56 @@
+= SBFunctions =
+
+== Functions ==
+
+=== void SBFunctions.AwardUnlockable(int a_score, Player player) ===
+
+=== void SBFunctions.CleanupVersusScreen() ===
+
+=== void SBFunctions.DisplayVersusScreen(table a_meshTable = null, array a_positionScaleMeshes = null, array a_positionScaleText = null) ===
+
+displays a versus screen with the input configuration, all parameters will revert to default configuration defining a 4 free for all versus screen if not provided
+
+* a_meshTable (null) defines a table of meshes to use for each character, with table entries in format ("mesh.rws", "animation.anm") - a_meshTable["Sandy"] = = table("chr_0012_bob_bindpose.rws", "anm_0012_bob_idle.anm");
+* a_positionScaleMeshes defines the position and scale of all mesh widgets, each array index corresponds to the .m_startPos dynamic property of the player being represented, range [0..3]
+** The first two elements of each Vector3 define the screen pos, the z component defines scale
+* a_positionScaleText defines the position and scale of all text widgets, each array index corresponds to the .m_startPos dynamic property of the player being represented, range [0..4]
+** the final entry [4] in this array defines the position and scale of the versus text
+** The first two elements of each Vector3 define the screen pos, the z component defines scale
+
+=== void SBFunctions.DisplayVersusScreen2V2(int a_vertical = false, table a_meshTable) ===
+
+displays loading screen with a default 2V2 vertical or horizontal configuration
+
+see core DisplayVersusScreen method for details on parameters not described here
+
+* a_vertical - defines the default layout configuration, the teams are separated along the defined axis
+
+=== void SBFunctions.DisplayVersusScreen3V1(int a_vertical = false, table a_meshTable) ===
+
+displays loading screen with a default 3V1 vertical or horizontal configuration
+
+see core DisplayVersusScreen method for details on parameters not described here
+
+* a_vertical - defines the default layout configuration, the teams are separated along the defined axis
+
+=== void SBFunctions.EndGame(int t1Pts, int t2Pts) ===
+
+=== void SBFunctions.EndTieBreak(Player a_winner) ===
+
+=== table SBFunctions.GetPlayersByStartPos() ===
+
+Returns a table of 4 Player objects sorted by Player.m_startPos
+
+=== void SBFunctions.LoadOutroResources() ===
+
+=== void SBFunctions.ManuallySetPlayerPosition(int setByPadIndex) ===
+
+* setByPadIndex is bool
+
+=== void SBFunctions.PlayLeaderVO(int a_priority, int/float a_pauseTime, int/float a_initialDelay) ===
+
+=== void SBFunctions.StoreTeamMates() ===
+
 = global =
 
 == Variables ==
