@@ -330,9 +330,9 @@ unconfirmed name
 
 * rc is resource name
 * known values for type:
-** "animation"
-** "camtrack"
-** "texture"
+** "animation" (.anm)
+** "camtrack" (.ctx)
+** "texture" (.tex)
 
 === variable WaitOnLoadingScreenFinished() ===
 
