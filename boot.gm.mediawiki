@@ -49,6 +49,33 @@ Returns a table of 4 Player objects sorted by Player.m_startPos
 
 === void SBFunctions.PlayLeaderVO(int a_priority, int/float a_pauseTime, int/float a_initialDelay) ===
 
+=== void SBFunctions.PlayCameraShake(int a_viewport = 0, int/string a_cameraShakeTrack = null, float a_duration = null, a_popTime = 0.0) ===
+
+Plays a camera shake. No cameras need be passed. This assumes the following camera naming convention for the shake cam: CAM_shake_(viewport) e.g. CAM_shake_1 is a shake cam for viewport 1. 
+
+* a_viewport(optional) - default, plays shake on viewport 0. If specified plays shake on that viewport's camera.
+* a_cameraShakeTrack (optional) - default, uses shake track on camera in viewport specified. But can specify the following:
+** Standard shakes:
+*** SHK_GEN_SMALL  - small shake
+*** SHK_GEN_MEDIUM - medium shake
+*** SHK_GEN_LARGE   - large shake
+** String name of resource:
+*** If string resource name is specified, uses this resource which must be present in the level.
+* a_duration - (optional) - default, plays camera track once. If time specified will play for that duration
+* a_popTime (optional) - default, 0.0, if specified lerps from shake cam back to in-game cam over time.
+
+=== void SBFunctions.PlayPadRumble(int a_gamepadIndex, int a_rumbleLevel, float a_duration = 1.0) ===
+
+Plays rumble on control pad(s)
+
+* a_gamepadIndex: 0 to 3 - individual pad rumbles, null - all pads rumble. if -1 is passed in no rumble will occur. This is to cater to using the function as below as GetGamePadIndex will return -1 if its a bot.
+** PlayPadRumble(player.GetGamePadIndex(), RUM_GEN_MIN);
+* a_rumbleLevel : Any of the rumble levels below -
+** RUM_GEN_SMALL -  small rumble, low frequence motor
+** RUM_GEN_MEDIUM - medium rumble, low frequence motor
+** RUM_GEN_LARGE -  large rumble, low frequence motor
+* a_duration: duration in seconds
+
 === void SBFunctions.StoreTeamMates() ===
 
 = global =
@@ -605,6 +632,12 @@ Returns null
 
 === Resource LoadResource(string rc, string type) ===
 
+* rc is resource name
+* known values for type:
+** "animation" (.anm)
+** "camtrack" (.ctx)
+** "texture" (.tex)
+
 === void WaitForZoneToLoad(string a_zoneName) ===
 
 blocks until given zone is playable
@@ -891,3 +924,20 @@ slide HUD widget by moving along x or y axis
 * a_slideSpeed - float speed in which to scroll widget
 
 Returns null
+
+=== string GetLSBackgroundTexName(int a_isTop, int a_groupIndex) ===
+
+internal helper function to retrieve the loadings screen background texture name
+
+* a_groupIndex defines the group index of the level, -1 for undefined
+
+=== int CollectLoadingScreenResources(int a_maxNumberOfPanes, string a_texturePanePrefix, int a_groupIndex) ===
+
+this method collects the resources required for main loading screen setup
+
+Simply queue the required resources, and loading screen module will block until no more resources streaming
+
+* a_maxNumberOfPanes defines the maximum number of scrolling help panes
+* a_texturePanePrefix defines prefix of level specific help images for use in scrolling panes
+
+Return true if we want the OnLoadingScreenUpdate GM method to be called per frame, false otherwise
