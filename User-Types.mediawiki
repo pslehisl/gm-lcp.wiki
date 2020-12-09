@@ -1,3 +1,35 @@
+= Camera =
+
+unconfirmed name
+
+== Functions ==
+
+=== int Camera.CameraGetMode() ===
+
+=== int Camera.TrackCam_IsNotOnViewPort() ===
+
+=== variable Camera.TrackCam_Play() ===
+
+=== void Camera.TrackCam_Reset() ===
+
+=== int Camera.TrackCam_SetCameraTrack(string track) ===
+
+=== void Camera.TrackCam_SetLooping(int looping) ===
+
+= CutScene =
+
+unconfirmed name
+
+== Functions ==
+
+=== void CutScene.CutScenePlay(string fades, string roles) ===
+
+=== void CutScene.Destroy() ===
+
+= GameObject =
+
+unconfirmed name
+
 = HUDisplayModule =
 
 unconfirmed name. possibly displayModule?
@@ -20,7 +52,7 @@ Turn HUD logging messages on/off
 
 = Layout =
 
-unconfirmed name
+unconfirmed name. possibly displayLayout?
 
 == Functions ==
 
@@ -33,9 +65,13 @@ unconfirmed name
 
 === Widget Layout.GetWidget(string name) ===
 
-= Object =
+= Resource =
 
-unconfirmed name. possibly GameObject?
+unconfirmed name
+
+== Functions ==
+
+=== int Resource.IsLoaded() ===
 
 = Widget =
 
@@ -45,9 +81,15 @@ unconfirmed name
 
 === string Widget.GetText() ===
 
+=== int Widget.IsDisabled() ===
+
 === void Widget.SetAlpha(float alpha)<br>void Widget.SetAlpha(float unknown, float unknown) ===
 
 === void Widget.SetDimensions(float width, float height) ===
+
+=== void Widget.SetDisabled(int disabled) ===
+
+=== void Widget.SetFont(string name) ===
 
 === void Widget.SetJustify(int justify) ===
 
@@ -77,12 +119,32 @@ unconfirmed name
 
 == Functions ==
 
+=== void CameraPop(int viewport, float popTime) ===
+
+=== void CameraPush(int viewport, Camera cam) ===
+
+=== string CreateObject(string name) ===
+
 === void DebugText(int x, int y, string text) ===
 
 === int ExistsObject(string name) ===
 
 === HUDisplayModule GetHUDisplayModule() ===
 
-=== Object GetObject(string name) ===
+=== GameObject GetObject(string name) ===
 
 === Layout GetSplitsLayout() ===
+
+=== int IsLoadingScreenFinished()) ===
+
+=== int IsZonePlayable(string name) ===
+
+=== void PlaySound(string name, float unknown = ?, int unknown = ?) ===
+
+* int unknown is a bool
+
+=== Resource SysLoadResource(string rc, string type) ===
+
+=== variable WaitOnLoadingScreenFinished() ===
+
+=== variable WaitOnZonePlayable(string name) ===
