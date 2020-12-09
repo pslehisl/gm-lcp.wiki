@@ -330,26 +330,103 @@ Each member is a table with the following members:
 
 === table DPrintData ===
 
-Variables:
-
-* int x
-* int y
-* string text
+==== int x ====
+==== int y ====
+==== string text ====
 
 === table LPrintData ===
 
-Variables:
+==== int x ====
+==== int y ====
+==== array textArray ====
+==== int linesUsed ====
+==== int timeLastPrint ====
+==== void Init() ====
+==== void ShiftUp() ====
 
-* int x
-* int y
-* array textArray
-* int linesUsed
-* int timeLastPrint
+=== HUDManager ===
 
-Functions:
+hudmanager score type
 
-* void Init()
-* void ShiftUp()
+{|
+!Name!!Value
+|-
+|HM_SCOREEFFECT_DEFAULT||0
+|-
+|HM_SCOREEFFECT_PULSE||1
+|-
+|HM_SCOREEFFECT_COUNTSMASH||2
+|-
+|HM_SCOREEFFECT_MAX||3
+|}
+
+hudmanager head expression
+
+{|
+!Name!!Value
+|-
+|HM_HEADEXPRESSION_DEFAULT||"0.25, 0.00, 0.50, 1.00"
+|-
+|HM_HEADEXPRESSION_HAPPY||"0.00, 0.00, 0.25, 1.00"
+|-
+|HM_HEADEXPRESSION_SAD||"0.50, 0.00, 0.75, 1.00"
+|}
+
+{|
+!Name!!Value
+|-
+|HM_TEXTEFFECT_1||1
+|-
+|HM_TEXTEFFECT_2||2
+|-
+|HM_TEXTEFFECT_3||3
+|-
+|HM_TEXTEFFECT_4||4
+|-
+|HM_TEXTEFFECT_5||5
+|-
+|HM_TEXTEFFECT_6||6
+|-
+|HM_TEXTEFFECT_7||7
+|-
+|HM_TEXTEFFECT_8||8
+|-
+|HM_TEXTEFFECT_9||9
+|-
+|HM_TEXTEFFECT_10||10
+|-
+|HM_TEXTEFFECT_11||11
+|-
+|HM_TEXTEFFECT_12||12
+|-
+|HM_TEXTEFFECT_66||66
+|}
+
+Global Variables for approved HUD text color
+
+{|
+!Name!!Value!!Comment
+|-
+|HM_TEXTCOLOR[0]||Vector3(251,150,5)||Orange
+|-
+|HM_TEXTCOLOR[1]||Vector3(231,146,241)||Purple
+|-
+|HM_TEXTCOLOR[2]||Vector3(136,127,255)||Blue
+|-
+|HM_TEXTCOLOR[3]||Vector3(110,105,184)||Purple Blue
+|-
+|HM_TEXTCOLOR[4]||Vector3(200,68,189)||Purple Magenta
+|-
+|HM_TEXTCOLOR[5]||Vector3(219,220,35)||Yellow
+|-
+|HM_TEXTCOLOR[6]||Vector3(57,194,196)||Bright Teal
+|-
+|HM_TEXTCOLOR[7]||Vector3(116,236,175)||Bright Green
+|-
+|HM_TEXTCOLOR[8]||Vector3(75,180,75)||Green
+|-
+|HM_TEXTCOLOR[9]||Vector3(236,111,111)||Blood Red
+|}
 
 == Functions ==
 
@@ -520,50 +597,204 @@ Use this to set off a Global Timer
 
 Returns Signal Handle when time expires
 
-Table variables:
+==== void Wait() ====
 
-* float m_time
-* int m_startTime
-* int m_thread
+==== void Reset() ====
 
-Table functions:
+Use this to reset the timer
 
-* void Wait()
-* void Reset()
-** Use this to reset the timer
-* int Exists()
-** Use this to test if the Timer still exists
-* float Time()
-** Use this to return the Current Time
-* float TimeLeft()
-** Use this to return the Current Time Left
+==== int Exists() ====
+
+Use this to test if the Timer still exists
+
+==== float Time() ====
+
+Use this to return the Current Time
+
+==== float TimeLeft() ====
+
+Use this to return the Current Time Left
 
 === table GameTimer(string hudItemName, int timeLimit, function func_callBack_TimeUp, int a_doCountdown) ===
 
 A generic countdown timer
 
-Table variables:
+==== void SetTime(int time) ====
 
-* string m_hudItemName
-* int m_timeLimit
-* function m_func_callBack_TimeUp
-* string m_timeString
-* int m_currTime
-* int m_threadId_Wait
-* int m_displayedTime
+* time - time in milliseconds
 
-Table functions:
+==== void Wait(int maxTime) ====
 
-* void SetTime(int time)
-** time - time in milliseconds
-* void Wait(int maxTime)
-* int TimeLeft()
-* int TimeElapsed()
-* void Start()
-* void Pause()
-* void Stop()
-* void Resume()
-* void Reset()
-* void Visible(int _visible)
-* void SetCountdown(int a_enable)
+==== int TimeLeft() ====
+
+==== int TimeElapsed() ====
+
+==== void Start() ====
+
+==== void Pause() ====
+
+==== void Stop() ====
+
+==== void Resume() ====
+
+==== void Reset() ====
+
+==== void Visible(int _visible) ====
+
+==== void SetCountdown(int a_enable) ====
+
+=== table CreateHUDManager() ===
+
+Create the HUD manager for sure in-game.
+
+==== int Init(string a_layoutName, int a_levelID) ====
+
+Returns bool
+
+==== Widget SetupScreenSplit(int a_split, float a_x, float a_y, int a_direction, float a_length) ====
+
+* a_direction is one of the SS_* values
+
+==== int ShowScreenSplits(int a_show) ====
+
+* a_show is bool
+
+Returns bool
+
+==== Widget SetupHead(int a_index, string a_playerName, float a_posX, float a_posY, int a_justify, float a_size) ====
+
+* a_justify is one of the JT_* values
+
+==== int ShowHeads(int a_show) ====
+
+* a_show is bool
+
+Returns bool
+
+==== int SetHeadExpression(int a_index, int a_headExpression, int a_flash) ====
+
+* a_headExpression is one of the HM_HEADEXPRESSION_* values
+* a_flash is bool
+
+Returns bool
+
+==== void SetHeadPosition(int a_index, int a_justify, float a_posX, float a_posY) ====
+
+* a_justify is one of the JT_* values
+
+==== int SetHeadPlayer(int a_index, string a_playerName) ====
+
+==== Widget SetupScore(int a_index, float a_posX, float a_posY, int a_justify, string a_format, int a_type, int a_headIndex, float a_scale) ====
+
+* a_justify is one of the JT_* values
+* a_type is one of the HM_SCOREEFFECT_* values
+
+==== void SetScoreFormat(int a_index, string a_format) ====
+
+==== void SetScorePosition(int a_index, float a_posX, float a_posY, float a_time) ====
+
+==== int ShowScore(int a_index, int a_show) ====
+
+* a_show is bool
+
+Returns bool or null
+
+==== int ShowScores(int a_show) ====
+
+* a_show is bool
+
+Returns bool or null
+
+==== int AddScore(int a_index, int a_score, int a_headIndex) ====
+
+Returns bool
+
+==== int GetScore(int a_index) ====
+
+==== Widget GetScoreWidget(int a_index) ====
+
+==== int SetScore(int a_index, int a_score, int a_headIndex) ====
+
+Returns bool
+
+==== int TextMessage(int a_stringTableID, float a_posX, float a_posY, float a_scale, Vector3 a_color, int a_effect, string a_font, int a_stringID1, int a_stringID2 = null, int a_stringID3 = null, int a_stringID4 = null, int a_stringID5 = null) ====
+
+* a_effect is one of the HM_TEXTEFFECT_* values
+** if a_effect == HM_TEXTEFFECT_66, a_stringID1 is (float duration) instead
+
+Returns bool or int threadId
+
+==== Widget SetupGauge(int a_index, int a_type, float a_posX, float a_posY, int a_justify, float a_size, int a_valueMin, int a_valueMax) ====
+
+* a_type is one of the HM_GAUGESTYLE_* values
+* a_justify is one of the JT_* values
+
+==== int SetGaugeValue(int a_index, int a_value, float a_lerpTime = 0.0) ====
+
+Returns bool
+
+==== int SetGaugePosition(int a_index, float a_posX, float a_posY, float a_time) ====
+
+Returns bool
+
+==== int SetGaugePositionRelativeToObject(int a_index, string a_objectName, Vector3 a_offset, int a_viewport) ====
+
+Returns bool
+
+==== int GaugePulse(int a_index, int a_hide, int a_setValue) ====
+
+* a_hide is bool
+
+Returns bool
+
+==== void GaugePulseThread(int a_index, int a_hide, int a_setValue) ====
+
+* a_hide is bool
+
+==== void GaugePROThread(int a_index, string a_objectName, Vector3 a_offset, int a_viewport) ====
+
+==== void SetGaugeVisible(int a_index, int a_visible) ====
+
+* a_visible is bool
+
+==== table SetupGameTimer(int a_timer, float a_posX, float a_posY, int a_justify, function a_callback, int a_doCountdown) ====
+
+* a_justify is one of the JT_* values
+
+Returns table created from GameTimer()
+
+==== int ShowGameTimer(int a_show, int a_autoControl) ====
+
+* a_show is bool
+* a_autoControl is bool
+
+Returns bool
+
+==== int SetGameTimerCountdown(int a_enable) ====
+
+* a_enable is bool
+
+Returns bool or null
+
+==== table GetGameTimer() ====
+
+Returns table created from GameTimer()
+
+==== Layout GetLayout() ====
+
+==== int CheckInit(string a_functionName) ====
+
+Returns bool
+
+==== Widget GetWidget(string a_widgetName) ====
+
+=== void HUDTextEffectThread(Layout a_layout, table textTable) ===
+
+=== void HUDHeadEffectThread(Layout a_layout, Widget a_widget, string a_textureCoords, int a_flash) ===
+
+* a_flash is bool
+
+=== void HUDHeadEffectThreadKill(Layout a_layout, Widget a_widget, int a_threadID) ===
+
+=== void HUDScoreEffectPulseThread(Layout a_layout, Widget a_widget, string a_format, int a_value) ===
 
